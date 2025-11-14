@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>屬性配置頁面</title>
+    <link rel="stylesheet" type="text/css" href="../Scripts/Easyui-1.7/themes/default/easyui.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/Easyui-1.7/themes/icon.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/Easyui-1.7/demo.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/icon.css" />
+
+    <script src="../Scripts/Easyui-1.7/jquery.min.js"></script>
+    <script src="../Scripts/Easyui-1.7/jquery.easyui.min.js"></script>
+    <script src="../Scripts/Easyui-1.7/jquery.edatagrid.js"></script>
+    <script src="../SysService/PublicJS"></script>
+    <style>
+        .accordion-header {
+            background-color: azure;
+        }
+    </style>
+</head>
+<body class="easyui-layout" data-options="fit:true">
+    <!--左側菜單-->
+    <div data-options="region:'west',title:'名稱',split:true" style="width:200px;">
+        <div id="sm" style="width:100%"></div>
+    </div>
+    <!--中間頁面-->
+    <div data-options="region:'center'" style="padding:5px;">
+        <div id="ac" class="easyui-accordion" style="width:100%;">
+            <div id="DistributionSetup" title="派送设置" data-options="selected:true" style="overflow:auto;">
+                &nbsp;&nbsp;<a id="btnAdd1"></a>&nbsp;&nbsp;<a id="btnEdit1"></a>&nbsp;&nbsp;<a id="btnDel1"></a>
+                <div id="dg1"></div>
+            </div>
+            <div id="QuerySetup" title="查询设置" data-options="selected:true" style="overflow:auto;">
+                &nbsp;&nbsp;<a id="btnAdd2"></a>&nbsp;&nbsp;<a id="btnEdit2"></a>&nbsp;&nbsp;<a id="btnDel2"></a>
+                <div id="dg2"></div>
+            </div>
+            <div id="GridChartSetup" title="图表设置" data-options="selected:false" style="overflow:auto;">
+                &nbsp;&nbsp;<a id="btnAdd3"></a>&nbsp;&nbsp;<a id="btnEdit3"></a>&nbsp;&nbsp;<a id="btnDel3"></a>
+                <div id="dg3"></div>
+            </div>
+        </div>
+    </div>
+    <div id="win">
+        <!--彈出頁面-->
+        <div id="winBody" class="easyui-layout" data-options="fit:true">
+            <form id="winForm" style="display:none;padding:10px;">
+                <input id="CONTROLLERSNAME" name="CONTROLLERSNAME" /><p></p>
+                <input id="FUNCTIONNAME" name="FUNCTIONNAME" /><p></p>
+                <div id="showIND">
+                    <input id="IND" name="IND" /><p></p>
+                </div>
+                <div id="CheckName">
+                    <input id="NAME" name="NAME" /><p></p>
+                </div>
+                <div id="CheckValue">
+                    <input id="VALUE" name="VALUE" /><p></p>
+                </div>
+                <div id="divbtn">
+                    <a id="btnSave"></a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    var menu = [];//左側菜單的list
+    var pageName="";//點擊的菜單名字
+    var Controllname = "";//點擊的菜單的Controll（用在url里）
+    var controll = "";//點擊的菜單的Controll完整名稱
+    var title = "";//彈出Window的名字：新增修改刪除
+    var i;//三種配置的哪一種1=派送設置，2=查詢設置，3=圖表設置
+
+    $(function () {
+        //右邊的panel全部展開
+        $('#ac').accordion({ multiple: true });
+        var panels = $('#ac').accordion('panels');
+        $.each(panels, function (ind, obj) {
+            obj.panel('expand');
+        });
+        //請求左邊的菜單數據
+        $.ajax({
+            url: "../SetUpConfig/ReadXmlFile",
+            type: "Post",
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                menu = data;
+                var newdata = [];
+                for (var i = 0; i < data.length;i++)
+                {
+                    newdata.push({text:data[i].name});
+                }
+                var menudate = [{ text:'Controlls',state: 'open',children: newdata }]
+                $('#sm').sidemenu({
+                    data: menudate,
+                    border: true,
+                    animate: false,
+                    onSelect:SelectControll
+                });
+            },
+            error: function (data) {
+                alert($.parseJSON(data.responseText).Message);
+            }
+        });
+    })
+    //左邊菜單點擊事件
+    function SelectControll(item)
+    {
+        //加載右邊的表，還有查詢數據
+        pageName = item.text;
+        Controllname = menu.find(p=>p.name == item.text).Controllname;
+        controll = menu.find(p=>p.name == item.text).Controll;
+        var queryParams = { name: controll };
+        var data = API("../SetUpConfig/GetGridData", queryParams);
+        if(data.data)
+        {
+            var data1 = data.data.filter(p=>p.FUNCTIONNAME == "DistributionSetup");
+            LoadBtn(data1, 1);
+            loadTable(data1, 1);
+            var data2 = data.data.filter(p=>p.FUNCTIONNAME == "QuerySetup");
+            LoadBtn(data2, 2);
+            loadTable(data2, 2);
+            var data3 = data.data.filter(p=>p.FUNCTIONNAME == "GridChartSetup");
+            LoadBtn(data3, 3);
+            loadTable(data3, 3);
+        }
+    }
+    //加载表格、按钮
+    function loadTable(data, indx)
+    {
+        $('#dg' + indx).datagrid({
+            pagination: false //顯示分頁功能
+            , singleSelect: true //單選
+            , fit:false
+            , EditWindow: { height: 400, width: 300 }
+            , data: data
+            , columns: [[
+                { field: 'CONTROLLERSNAME', title: 'CONTROLLERSNAME', width: '30%', align: 'center',hidden:true },
+                { field: 'FUNCTIONNAME', title: 'FUNCTIONNAME', width: '30%', align: 'center', hidden: true },
+                { field: 'IND', title: 'IND', width: '30%', align: 'center', hidden: true },
+                {field: 'NAME', title: 'Name', width: '30%', align: 'center'},
+                {field: 'VALUE', title: 'Value', width: '30%', align: 'center'}
+            ]]
+        });
+    }
+    function LoadBtn(data, indx)
+    {
+        //加載按鈕
+        $('#btnAdd' + indx).linkbutton({
+            iconCls: 'icon-add',
+            text: '新增'
+        });
+        $('#btnAdd' + indx).bind('click', function () {
+            title = "新增";
+            i = indx;
+            OpenEditWindow();//打開窗口
+            AddData();//加載數據，i=第几种配置
+        });
+        $('#btnEdit' + indx).linkbutton({
+            iconCls: 'icon-edit',
+            text: '修改'
+        });
+        $('#btnEdit' + indx).bind('click', function () {
+            title = "修改";
+            i = indx;
+            EditdData();
+        });
+        $('#btnDel' + indx).linkbutton({
+            iconCls: 'icon-remove',
+            text: '刪除'
+        });
+        $('#btnDel' + indx).bind('click', function () {
+            title = "删除";
+            i = indx;
+            DeleteData();
+        });
+    }
+    function OpenEditWindow()
+    {
+        //展示win窗口
+        $('#win').window({
+            title: title,
+            width: '350px',
+            height: '400px',
+            modal: true,
+            closed: false
+        });
+        //顯示win里的表單
+        $('#winForm').show();
+        //加載控件
+        $('#CONTROLLERSNAME').textbox({
+            label: 'Controll',
+            readonly: true,
+            required: true,
+            width: '100%'
+        });
+        $('#FUNCTIONNAME').textbox({
+            label: '方法名',
+            readonly: true,
+            required: true,
+            width: '100%'
+        });
+        $('#IND').numberbox({
+            label: '序號',
+            readonly: true,
+            required: false,
+            width: '100%'
+        });
+
+        //加載NAME和VALUE的input控件
+        var isneed = 0;//用戶判斷Value的input是否需要搭建
+        //先用ajax判断url是不是存在，存在就combobox,不存在就textbox
+        $('#CheckName').html('<input id="NAME" name="NAME" /><p></p>');//重新搭建(因为上次搭建的还在)
+        var url = '../' + Controllname + '/GetSetupDistribution';//派送設置
+        if(i==2)//查詢設置
+        {
+            url = '../' + Controllname + '/GetSetupQuery';
+        }
+        else if(i==3)//圖表設置
+        {
+            url = '../' + Controllname + '/GetSetupGridChart';
+        }
+        if (NetPing(url)) {
+            $('#NAME').combobox({
+                label: "name",
+                readonly: false,
+                required: true,
+                url: url,
+                queryParams: { ColumnName: 'Name' },
+                width: '100%',
+                valueField: 'id',
+                textField: 'text',
+                onSelect: function (data) {
+                    if (NetPing2(data.text)) {
+                        isneed = 1;
+                        $('#CheckValue').html('<input id="VALUE" name="VALUE" /><p></p>');
+                        $('#VALUE').combobox({
+                            label: 'value',
+                            readonly: false,
+                            required: true,
+                            width: '100%',
+                            url: '../' + Controllname + '/Get' + data.text + 'Value',
+                            valueField: 'id',
+                            textField: 'text'
+                        });
+                    }
+                    else {
+                        isneed = 1;
+                        $('#CheckValue').html('<input id="VALUE" name="VALUE" /><p></p>');
+                        $('#VALUE').textbox({
+                            label: 'value',
+                            readonly: false,
+                            required: true,
+                            width: '100%'
+                        });
+                    }
+                }
+            });
+        }
+        else {
+            $('#NAME').textbox({
+                label: 'name',
+                readonly: false,
+                required: true,
+                width: '100%'
+            });
+        }
+        if (isneed==0)
+        {
+            $('#CheckValue').html('<input id="VALUE" name="VALUE" /><p></p>');
+            $('#VALUE').textbox({
+                label: 'value',
+                readonly: false,
+                required: true,
+                width: '100%'
+            });
+        }
+        $('#divbtn').html('<a id="btnSave"></a>');//重新搭建(因为上次打开时的搭建不清除，会重复触发)
+        $('#btnSave').linkbutton({
+            iconCls: 'icon-save',
+            text: '保存'
+        });
+        $('#btnSave').bind('click', function () {
+            console.log("1");
+            SaveData();
+        });
+    }
+    //新增
+    function AddData()
+    {
+        var row = { CONTROLLERSNAME: controll, NAME: "", VALUE: "" };
+        if (i == 1)
+        {
+            row['FUNCTIONNAME'] = "DistributionSetup";
+        }
+        else if(i == 2)
+        {
+            row['FUNCTIONNAME'] = "QuerySetup";
+        }
+        else if (i == 3)
+        {
+            row['FUNCTIONNAME'] = "GridChartSetup";
+        }
+        $('#winForm').form('load', row);
+        $('#showIND').hide();
+    }
+    //修改
+    function EditdData()
+    {
+        //获取选中行
+        var row = $('#dg' + i).datagrid('getSelected');
+        if (!row) {
+            Msg_show("提示", "请选中行！");
+        }
+        else {
+            OpenEditWindow();//打開窗口
+            $('#winForm').form('load', row);
+            $('#showIND').show();
+        }
+    }
+    //刪除數據
+    function DeleteData()
+    {
+        debugger
+        //获取选中行
+        var row = $('#dg' + i).datagrid('getSelected');
+        if (!row) {
+            Msg_show("提示", "请选中行！");
+        }
+        else {
+            row['ChangeState'] = 'delete';
+            var data = API("../SetUpConfig/SaveData", row);
+            if (data.Result) {
+                Msg_show('提示', data.Msg);
+                updatePageTable();
+            }
+            else {
+                alert(data.Msg);
+            }
+        }
+    }
+    //保存數據
+    function SaveData() {
+        var queryParams = $('#winForm').GetFormData();
+        if (!queryParams.NAME || !queryParams.VALUE)
+        {
+            Msg_show('提示', '必填不能为空！');
+            return;
+        }
+        if (title == "新增")
+        {
+            queryParams['ChangeState'] = 'add';
+        }
+        else if (title == "修改")
+        {
+            queryParams['ChangeState'] = 'edit';
+        }
+        else
+        {
+            return;
+        }
+        var data = API("../SetUpConfig/SaveData", queryParams);
+        if (data.Result) {
+            $('#win').window('close');
+            Msg_show('提示', data.Msg);
+            updatePageTable();
+        }
+        else
+        {
+            alert(data.Msg);
+        }
+    }
+    //更新页面table
+    function updatePageTable()
+    {
+        var data = API("../SetUpConfig/GetGridData", { name: controll });
+        if (data.data) {
+            if(i==1)
+            {
+                var data1 = data.data.filter(p=>p.FUNCTIONNAME == "DistributionSetup");
+                loadTable(data1, 1);
+            }
+            else if (i == 2)
+            {
+                var data2 = data.data.filter(p=>p.FUNCTIONNAME == "QuerySetup");
+                loadTable(data2, 2);
+            }
+            else if(i==3)
+            {
+                var data3 = data.data.filter(p=>p.FUNCTIONNAME == "GridChartSetup");
+                loadTable(data3, 3);
+            }
+        }
+    }
+    //判断url存在
+    function NetPing(url) {
+        var isok=true;
+        $.ajax({
+            type: "GET",
+            cache: false,
+            async:false,
+            url: url,
+            data: { ColumnName: 'Name' },
+            success: function() {
+                isok=true;
+            },
+            error: function() {
+                isok=false;
+            }
+        });
+        return isok;
+    }
+    function NetPing2(item)
+    {
+        var isok = true;
+        $.ajax({
+            type: "GET",
+            cache: false,
+            async: false,
+            url: '../' + Controllname + '/Get' + item + 'Value',
+            success: function () {
+                isok = true;
+            },
+            error: function () {
+                isok = false;
+            }
+        });
+        return isok;
+    }
+</script>

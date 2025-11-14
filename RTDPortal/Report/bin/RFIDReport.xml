@@ -1,0 +1,1585 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RFIDReport</name>
+    </assembly>
+    <members>
+        <member name="M:Report.Areas.HelpPage.ApiDescriptionExtensions.GetFriendlyId(System.Web.Http.Description.ApiDescription)">
+            <summary>
+            Generates an URI-friendly ID for the <see cref="T:System.Web.Http.Description.ApiDescription"/>. E.g. "Get-Values-id_name" instead of "GetValues/{id}?name={name}"
+            </summary>
+            <param name="description">The <see cref="T:System.Web.Http.Description.ApiDescription"/>.</param>
+            <returns>The ID as a string.</returns>
+        </member>
+        <member name="T:Report.Areas.HelpPage.HelpPageConfig">
+            <summary>
+            Use this class to customize the Help Page.
+            For example you can set a custom <see cref="T:System.Web.Http.Description.IDocumentationProvider"/> to supply the documentation
+            or you can provide the samples for the requests/responses.
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.Controllers.HelpController">
+            <summary>
+            The controller that will handle requests for the help page.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetDocumentationProvider(System.Web.Http.HttpConfiguration,System.Web.Http.Description.IDocumentationProvider)">
+            <summary>
+            Sets the documentation provider for help page.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="documentationProvider">The documentation provider.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleObjects(System.Web.Http.HttpConfiguration,System.Collections.Generic.IDictionary{System.Type,System.Object})">
+            <summary>
+            Sets the objects that will be used by the formatters to produce sample requests/responses.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sampleObjects">The sample objects.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleRequest(System.Web.Http.HttpConfiguration,System.Object,System.Net.Http.Headers.MediaTypeHeaderValue,System.String,System.String)">
+            <summary>
+            Sets the sample request directly for the specified media type and action.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sample">The sample request.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleRequest(System.Web.Http.HttpConfiguration,System.Object,System.Net.Http.Headers.MediaTypeHeaderValue,System.String,System.String,System.String[])">
+            <summary>
+            Sets the sample request directly for the specified media type and action with parameters.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sample">The sample request.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleResponse(System.Web.Http.HttpConfiguration,System.Object,System.Net.Http.Headers.MediaTypeHeaderValue,System.String,System.String)">
+            <summary>
+            Sets the sample request directly for the specified media type of the action.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sample">The sample response.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleResponse(System.Web.Http.HttpConfiguration,System.Object,System.Net.Http.Headers.MediaTypeHeaderValue,System.String,System.String,System.String[])">
+            <summary>
+            Sets the sample response directly for the specified media type of the action with specific parameters.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sample">The sample response.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetSampleForType(System.Web.Http.HttpConfiguration,System.Object,System.Net.Http.Headers.MediaTypeHeaderValue,System.Type)">
+            <summary>
+            Sets the sample directly for all actions with the specified type and media type.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sample">The sample.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="type">The parameter type or return type of an action.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetActualRequestType(System.Web.Http.HttpConfiguration,System.Type,System.String,System.String)">
+            <summary>
+            Specifies the actual type of <see cref="T:System.Net.Http.ObjectContent`1"/> passed to the <see cref="T:System.Net.Http.HttpRequestMessage"/> in an action. 
+            The help page will use this information to produce more accurate request samples.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="type">The type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetActualRequestType(System.Web.Http.HttpConfiguration,System.Type,System.String,System.String,System.String[])">
+            <summary>
+            Specifies the actual type of <see cref="T:System.Net.Http.ObjectContent`1"/> passed to the <see cref="T:System.Net.Http.HttpRequestMessage"/> in an action. 
+            The help page will use this information to produce more accurate request samples.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="type">The type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetActualResponseType(System.Web.Http.HttpConfiguration,System.Type,System.String,System.String)">
+            <summary>
+            Specifies the actual type of <see cref="T:System.Net.Http.ObjectContent`1"/> returned as part of the <see cref="T:System.Net.Http.HttpRequestMessage"/> in an action. 
+            The help page will use this information to produce more accurate response samples.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="type">The type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetActualResponseType(System.Web.Http.HttpConfiguration,System.Type,System.String,System.String,System.String[])">
+            <summary>
+            Specifies the actual type of <see cref="T:System.Net.Http.ObjectContent`1"/> returned as part of the <see cref="T:System.Net.Http.HttpRequestMessage"/> in an action. 
+            The help page will use this information to produce more accurate response samples.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="type">The type.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.GetHelpPageSampleGenerator(System.Web.Http.HttpConfiguration)">
+            <summary>
+            Gets the help page sample generator.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <returns>The help page sample generator.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.SetHelpPageSampleGenerator(System.Web.Http.HttpConfiguration,Report.Areas.HelpPage.HelpPageSampleGenerator)">
+            <summary>
+            Sets the help page sample generator.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="sampleGenerator">The help page sample generator.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageConfigurationExtensions.GetHelpPageApiModel(System.Web.Http.HttpConfiguration,System.String)">
+            <summary>
+            Gets the model that represents an API displayed on the help page. The model is initialized on the first call and cached for subsequent calls.
+            </summary>
+            <param name="config">The <see cref="T:System.Web.Http.HttpConfiguration"/>.</param>
+            <param name="apiDescriptionId">The <see cref="T:System.Web.Http.Description.ApiDescription"/> ID.</param>
+            <returns>
+            An <see cref="T:Report.Areas.HelpPage.Models.HelpPageApiModel"/>
+            </returns>
+        </member>
+        <member name="T:Report.Areas.HelpPage.Models.HelpPageApiModel">
+            <summary>
+            The model that represents an API displayed on the help page.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.Models.HelpPageApiModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Report.Areas.HelpPage.Models.HelpPageApiModel"/> class.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.Models.HelpPageApiModel.ApiDescription">
+            <summary>
+            Gets or sets the <see cref="P:Report.Areas.HelpPage.Models.HelpPageApiModel.ApiDescription"/> that describes the API.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.Models.HelpPageApiModel.SampleRequests">
+            <summary>
+            Gets the sample requests associated with the API.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.Models.HelpPageApiModel.SampleResponses">
+            <summary>
+            Gets the sample responses associated with the API.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.Models.HelpPageApiModel.ErrorMessages">
+            <summary>
+            Gets the error messages associated with this model.
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.HelpPageSampleGenerator">
+            <summary>
+            This class will generate the samples for the help page.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Report.Areas.HelpPage.HelpPageSampleGenerator"/> class.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleGenerator.ActualHttpMessageTypes">
+            <summary>
+            Gets CLR types that are used as the content of <see cref="T:System.Net.Http.HttpRequestMessage"/> or <see cref="T:System.Net.Http.HttpResponseMessage"/>.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleGenerator.ActionSamples">
+            <summary>
+            Gets the objects that are used directly as samples for certain actions.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleGenerator.SampleObjects">
+            <summary>
+            Gets the objects that are serialized as samples by the supported formatters.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.GetSampleRequests(System.Web.Http.Description.ApiDescription)">
+            <summary>
+            Gets the request body samples for a given <see cref="T:System.Web.Http.Description.ApiDescription"/>.
+            </summary>
+            <param name="api">The <see cref="T:System.Web.Http.Description.ApiDescription"/>.</param>
+            <returns>The samples keyed by media type.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.GetSampleResponses(System.Web.Http.Description.ApiDescription)">
+            <summary>
+            Gets the response body samples for a given <see cref="T:System.Web.Http.Description.ApiDescription"/>.
+            </summary>
+            <param name="api">The <see cref="T:System.Web.Http.Description.ApiDescription"/>.</param>
+            <returns>The samples keyed by media type.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.GetSample(System.Web.Http.Description.ApiDescription,Report.Areas.HelpPage.SampleDirection)">
+            <summary>
+            Gets the request or response body samples.
+            </summary>
+            <param name="api">The <see cref="T:System.Web.Http.Description.ApiDescription"/>.</param>
+            <param name="sampleDirection">The value indicating whether the sample is for a request or for a response.</param>
+            <returns>The samples keyed by media type.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.GetActionSample(System.String,System.String,System.Collections.Generic.IEnumerable{System.String},System.Type,System.Net.Http.Formatting.MediaTypeFormatter,System.Net.Http.Headers.MediaTypeHeaderValue,Report.Areas.HelpPage.SampleDirection)">
+            <summary>
+            Search for samples that are provided directly through <see cref="P:Report.Areas.HelpPage.HelpPageSampleGenerator.ActionSamples"/>.
+            </summary>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+            <param name="type">The CLR type.</param>
+            <param name="formatter">The formatter.</param>
+            <param name="mediaType">The media type.</param>
+            <param name="sampleDirection">The value indicating whether the sample is for a request or for a response.</param>
+            <returns>The sample that matches the parameters.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.GetSampleObject(System.Type)">
+            <summary>
+            Gets the sample object that will be serialized by the formatters. 
+            First, it will look at the <see cref="P:Report.Areas.HelpPage.HelpPageSampleGenerator.SampleObjects"/>. If no sample object is found, it will try to create one using <see cref="T:Report.Areas.HelpPage.ObjectGenerator"/>.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>The sample object.</returns>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.ResolveType(System.Web.Http.Description.ApiDescription,System.String,System.String,System.Collections.Generic.IEnumerable{System.String},Report.Areas.HelpPage.SampleDirection,System.Collections.ObjectModel.Collection{System.Net.Http.Formatting.MediaTypeFormatter}@)">
+            <summary>
+            Resolves the type of the action parameter or return value when <see cref="T:System.Net.Http.HttpRequestMessage"/> or <see cref="T:System.Net.Http.HttpResponseMessage"/> is used.
+            </summary>
+            <param name="api">The <see cref="T:System.Web.Http.Description.ApiDescription"/>.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+            <param name="sampleDirection">The value indicating whether the sample is for a request or a response.</param>
+            <param name="formatters">The formatters.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleGenerator.WriteSampleObjectUsingFormatter(System.Net.Http.Formatting.MediaTypeFormatter,System.Object,System.Type,System.Net.Http.Headers.MediaTypeHeaderValue)">
+            <summary>
+            Writes the sample object using formatter.
+            </summary>
+            <param name="formatter">The formatter.</param>
+            <param name="value">The value.</param>
+            <param name="type">The type.</param>
+            <param name="mediaType">Type of the media.</param>
+            <returns></returns>
+        </member>
+        <member name="T:Report.Areas.HelpPage.HelpPageSampleKey">
+            <summary>
+            This is used to identify the place where the sample should be applied.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleKey.#ctor(System.Net.Http.Headers.MediaTypeHeaderValue,System.Type)">
+            <summary>
+            Creates a new <see cref="T:Report.Areas.HelpPage.HelpPageSampleKey"/> based on media type and CLR type.
+            </summary>
+            <param name="mediaType">The media type.</param>
+            <param name="type">The CLR type.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleKey.#ctor(Report.Areas.HelpPage.SampleDirection,System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Creates a new <see cref="T:Report.Areas.HelpPage.HelpPageSampleKey"/> based on <see cref="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection"/>, controller name, action name and parameter names.
+            </summary>
+            <param name="sampleDirection">The <see cref="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection"/>.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="M:Report.Areas.HelpPage.HelpPageSampleKey.#ctor(System.Net.Http.Headers.MediaTypeHeaderValue,Report.Areas.HelpPage.SampleDirection,System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Creates a new <see cref="T:Report.Areas.HelpPage.HelpPageSampleKey"/> based on media type, <see cref="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection"/>, controller name, action name and parameter names.
+            </summary>
+            <param name="mediaType">The media type.</param>
+            <param name="sampleDirection">The <see cref="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection"/>.</param>
+            <param name="controllerName">Name of the controller.</param>
+            <param name="actionName">Name of the action.</param>
+            <param name="parameterNames">The parameter names.</param>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleKey.ControllerName">
+            <summary>
+            Gets the name of the controller.
+            </summary>
+            <value>
+            The name of the controller.
+            </value>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleKey.ActionName">
+            <summary>
+            Gets the name of the action.
+            </summary>
+            <value>
+            The name of the action.
+            </value>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleKey.MediaType">
+            <summary>
+            Gets the media type.
+            </summary>
+            <value>
+            The media type.
+            </value>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleKey.ParameterNames">
+            <summary>
+            Gets the parameter names.
+            </summary>
+        </member>
+        <member name="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection">
+            <summary>
+            Gets the <see cref="P:Report.Areas.HelpPage.HelpPageSampleKey.SampleDirection"/>.
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.ImageSample">
+            <summary>
+            This represents an image sample on the help page. There's a display template named ImageSample associated with this class.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.ImageSample.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Report.Areas.HelpPage.ImageSample"/> class.
+            </summary>
+            <param name="src">The URL of an image.</param>
+        </member>
+        <member name="T:Report.Areas.HelpPage.InvalidSample">
+            <summary>
+            This represents an invalid sample on the help page. There's a display template named InvalidSample associated with this class.
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.ObjectGenerator">
+            <summary>
+            This class will create an object of a given type and populate it with sample data.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.ObjectGenerator.GenerateObject(System.Type)">
+            <summary>
+            Generates an object for a given type. The type needs to be public, have a public default constructor and settable public properties/fields. Currently it supports the following types:
+            Simple types: <see cref="T:System.Int32"/>, <see cref="T:System.String"/>, <see cref="T:System.Enum"/>, <see cref="T:System.DateTime"/>, <see cref="T:System.Uri"/>, etc.
+            Complex types: POCO types.
+            Nullables: <see cref="T:System.Nullable`1"/>.
+            Arrays: arrays of simple types or complex types.
+            Key value pairs: <see cref="T:System.Collections.Generic.KeyValuePair`2"/>
+            Tuples: <see cref="T:System.Tuple`1"/>, <see cref="T:System.Tuple`2"/>, etc
+            Dictionaries: <see cref="T:System.Collections.Generic.IDictionary`2"/> or anything deriving from <see cref="T:System.Collections.Generic.IDictionary`2"/>.
+            Collections: <see cref="T:System.Collections.Generic.IList`1"/>, <see cref="T:System.Collections.Generic.IEnumerable`1"/>, <see cref="T:System.Collections.Generic.ICollection`1"/>, <see cref="T:System.Collections.IList"/>, <see cref="T:System.Collections.IEnumerable"/>, <see cref="T:System.Collections.ICollection"/> or anything deriving from <see cref="T:System.Collections.Generic.ICollection`1"/> or <see cref="T:System.Collections.IList"/>.
+            Queryables: <see cref="T:System.Linq.IQueryable"/>, <see cref="T:System.Linq.IQueryable`1"/>.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>An object of the given type.</returns>
+        </member>
+        <member name="T:Report.Areas.HelpPage.SampleDirection">
+            <summary>
+            Indicates whether the sample is used for request or response
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.TextSample">
+            <summary>
+            This represents a preformatted text sample on the help page. There's a display template named TextSample associated with this class.
+            </summary>
+        </member>
+        <member name="T:Report.Areas.HelpPage.XmlDocumentationProvider">
+            <summary>
+            A custom <see cref="T:System.Web.Http.Description.IDocumentationProvider"/> that reads the API documentation from an XML documentation file.
+            </summary>
+        </member>
+        <member name="M:Report.Areas.HelpPage.XmlDocumentationProvider.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Report.Areas.HelpPage.XmlDocumentationProvider"/> class.
+            </summary>
+            <param name="documentPath">The physical path to XML document.</param>
+        </member>
+        <member name="T:Report.Controllers.RFIDReaderController">
+            <summary>
+            QTime超時報警
+            </summary>
+        </member>
+        <member name="M:Report.Controllers.RFIDReaderController.ReceiveRFID(System.String)">
+            <summary>
+            接收 RFID 並回傳結果（依專案慣例以字串化 JSON 回傳）
+            </summary>
+        </member>
+        <member name="M:Report.Controllers.RFIDReaderController.ReceiveNFC(System.String,System.String)">
+            <summary>
+            接收 NFC（payload 與序號），依專案慣例回傳字串化 JSON。
+            </summary>
+        </member>
+        <member name="T:Report.Controllers.ZZ_EquipmentCheckController">
+            <summary>
+            </summary>
+        </member>
+        <member name="T:Report.Controllers.ZZ_EquipmentCheckFormController">
+            <summary>
+            K项缺失分布
+            </summary>
+        </member>
+        <member name="T:Report.Controllers.ZZ_LotWipDataDailyReportController">
+            <summary>
+            </summary>
+        </member>
+        <member name="T:Report.Controllers.ZZ_LotWipDataFormController">
+            <summary>
+            K项缺失分布
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiRequest.From">
+            <summary>
+            调用接口来源
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiRequest.Message">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiRequest.DateTime">
+            <summary>
+            时间
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiRequest.Content">
+            <summary>
+            内容
+            </summary>
+        </member>
+        <member name="T:Report.Models.CommonModel.ApiResult">
+            <summary>
+            API呼叫时，传回统一类别
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiResult.bSucc">
+            <summary>
+            执行是否成功
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiResult.strCode">
+            <summary>
+            结果代码(0000=成功，其余为错误代码)
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiResult.strMsg">
+            <summary>
+            错误讯息
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiResult.DataTime">
+            <summary>
+            资料时间
+            </summary>
+        </member>
+        <member name="P:Report.Models.CommonModel.ApiResult.Content">
+            <summary>
+            资料详细内容
+            </summary>
+        </member>
+        <member name="M:Report.Models.CommonModel.ApiResult.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:Report.Models.CommonModel.ApiResult.#ctor(System.Object)">
+            <summary>
+            建立成功结果
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Report.Models.CommonModel.ApiResult.#ctor(System.String,System.String,System.Object)">
+            <summary>
+            建立失败结果
+            </summary>
+            <param name="code"></param>
+            <param name="message"></param>
+            /// <param name="Con"></param>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahIsDispatched">
+            <summary>
+            是否排配
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahPriorityCode">
+            <summary>
+            排配顺序x
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahSystemPriorityCode">
+            <summary>
+            排配顺序
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahLot">
+            <summary>
+            批次号
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ordertype">
+            <summary>
+            工单类型
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahMfgLine">
+            <summary>
+            排配设备
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahNotes">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahQty">
+            <summary>
+            片型数
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.Qty">
+            <summary>
+            数量
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahLotDispatchPlan">
+            <summary>
+            ahLotDispatchPlan
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahProductName">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahProductRev">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahSpecName">
+            <summary>
+            工序名称
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahSpecRev">
+            <summary>
+            工序版本
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahStatus">
+            <summary>
+            ahStatus
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.ahWorkOrder">
+            <summary>
+            工单x
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.DueDate">
+            <summary>
+            计划开始时间
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.PLANENDDATE">
+            <summary>
+            计划开始时间
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.PINAME">
+            <summary>
+            PI  名
+            </summary>
+        </member>
+        <member name="P:Report.Models.RTDModel.RTDModel.PIVALUE">
+            <summary>
+            PI 值
+            </summary>
+        </member>
+        <member name="T:Report.ApiResult">
+            <summary>
+            API呼叫時，傳回的統一物件
+            </summary>
+        </member>
+        <member name="P:Report.ApiResult.Succ">
+            <summary>
+            執行成功與否
+            </summary>
+        </member>
+        <member name="P:Report.ApiResult.Code">
+            <summary>
+            結果代碼(0000=成功，其餘為錯誤代號)
+            </summary>
+        </member>
+        <member name="P:Report.ApiResult.Message">
+            <summary>
+            錯誤訊息
+            </summary>
+        </member>
+        <member name="P:Report.ApiResult.DataTime">
+            <summary>
+            資料時間
+            </summary>
+        </member>
+        <member name="P:Report.ApiResult.Content">
+            <summary>
+            資料本體
+            </summary>
+        </member>
+        <member name="M:Report.ApiResult.#ctor">
+            <summary>
+            初始化物件
+            </summary>
+        </member>
+        <member name="M:Report.ApiResult.#ctor(System.Object)">
+            <summary>
+            建立成功結果
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Report.ApiResult.#ctor(System.String,System.String,System.String)">
+            <summary>
+            建立失敗結果
+            </summary>
+            <param name="code"></param>
+            <param name="message"></param>
+            /// <param name="Con"></param>
+        </member>
+        <member name="P:Report.ApiResultInPlan.bSucc">
+            <summary>
+            執行成功與否
+            </summary>
+        </member>
+        <member name="P:Report.ApiResultInPlan.strCode">
+            <summary>
+            結果代碼(0000=成功，其餘為錯誤代號)
+            </summary>
+        </member>
+        <member name="P:Report.ApiResultInPlan.strMsg">
+            <summary>
+            錯誤訊息
+            </summary>
+        </member>
+        <member name="P:Report.ApiResultInPlan.DataTime">
+            <summary>
+            資料時間
+            </summary>
+        </member>
+        <member name="P:Report.ApiResultInPlan.Content">
+            <summary>
+            資料本體
+            </summary>
+        </member>
+        <member name="M:Report.ApiResultInPlan.#ctor">
+            <summary>
+            初始化物件
+            </summary>
+        </member>
+        <member name="M:Report.ApiResultInPlan.#ctor(System.Object)">
+            <summary>
+            建立成功結果
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Report.ApiResultInPlan.#ctor(System.String,System.String,System.String)">
+            <summary>
+            建立失敗結果
+            </summary>
+            <param name="code"></param>
+            <param name="message"></param>
+            /// <param name="Con"></param>
+        </member>
+        <member name="T:Report.JsonNetResult">
+            <summary>
+            //REF: http://james.newtonking.com/archive/2008/10/16/asp-net-mvc-and-json-net.aspx
+            </summary>
+        </member>
+        <member name="T:Report.JsonNetController">
+            <summary>
+            將Json解析改以Json.net執行
+            </summary>
+        </member>
+        <member name="T:Report.ObjectMappingData">
+            <summary>
+            手動對映類型
+            </summary>
+        </member>
+        <member name="T:Report.DB_ColumnInfo">
+            <summary>
+            DB欄位資訊
+            </summary>
+        </member>
+        <member name="P:Report.DB_ColumnInfo.TableInfo">
+            <summary>
+            表資訊
+            </summary>
+        </member>
+        <member name="P:Report.DB_ColumnInfo.COLUMN_NAME">
+            <summary>
+            欄位名稱
+            </summary>
+        </member>
+        <member name="P:Report.DB_ColumnInfo.DATA_TYPE">
+            <summary>
+            資料類型
+            </summary>
+        </member>
+        <member name="P:Report.DB_ColumnInfo.NULLABLE">
+            <summary>
+            Is Null
+            </summary>
+        </member>
+        <member name="P:Report.DB_ColumnInfo.COMMENTS">
+            <summary>
+            備註
+            </summary>
+        </member>
+        <member name="T:Report.DB_DBInfo">
+            <summary>
+            WebConfig內連線字串資訊
+            </summary>
+        </member>
+        <member name="P:Report.DB_DBInfo.Name">
+            <summary>
+            連線字段名稱
+            </summary>
+        </member>
+        <member name="P:Report.DB_DBInfo.Content">
+            <summary>
+            連線字段內容
+            </summary>
+        </member>
+        <member name="P:Report.DB_DBInfo.Type">
+            <summary>
+            連線類型
+            </summary>
+        </member>
+        <member name="T:Report.DB_TableInfo">
+            <summary>
+            DB表資訊
+            </summary>
+        </member>
+        <member name="P:Report.DB_TableInfo.DBInfo">
+            <summary>
+            DB資訊
+            </summary>
+        </member>
+        <member name="P:Report.DB_TableInfo.TableName">
+            <summary>
+            表名
+            </summary>
+        </member>
+        <member name="P:Report.DB_TableInfo.Comment">
+            <summary>
+            備註
+            </summary>
+        </member>
+        <member name="P:Report.DB_TableInfo.DBName">
+            <summary>
+            數據庫
+            </summary>
+        </member>
+        <member name="T:Report.IRequest">
+            <summary>
+            統一請求類型
+            </summary>
+        </member>
+        <member name="P:Report.IRequest.From">
+            <summary>
+            結果代碼(0000=成功，其餘為錯誤代號)
+            </summary>
+        </member>
+        <member name="P:Report.IRequest.Message">
+            <summary>
+            錯誤訊息
+            </summary>
+        </member>
+        <member name="P:Report.IRequest.DataTime">
+            <summary>
+            資料時間
+            </summary>
+        </member>
+        <member name="P:Report.IRequest.Content">
+            <summary>
+            資料本體
+            </summary>
+        </member>
+        <member name="T:Report.UpdateSystemModel">
+            <summary>
+            DB表資訊
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:Report.UpdateSystemModel.REQUESTITEM" -->
+        <member name="P:Report.UpdateSystemModel.UPDATEDATE">
+            <summary>
+            數據採集項目類型
+            </summary>
+        </member>
+        <member name="P:Report.UpdateSystemModel.REQUESTEMP">
+            <summary>
+            數據採集項目單位
+            </summary>
+        </member>
+        <member name="P:Report.UpdateSystemModel.FIRSTCHECKDATE">
+            <summary>
+            數據採集項目參考
+            </summary>
+        </member>
+        <member name="T:Report.WIPDataSetup">
+            <summary>
+            DB表資訊
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:Report.WIPDataSetup.name" -->
+        <member name="P:Report.WIPDataSetup.type">
+            <summary>
+            數據採集項目類型
+            </summary>
+        </member>
+        <member name="P:Report.WIPDataSetup.uom">
+            <summary>
+            數據採集項目單位
+            </summary>
+        </member>
+        <member name="P:Report.WIPDataSetup.probase">
+            <summary>
+            數據採集項目參考
+            </summary>
+        </member>
+        <member name="T:Report.Respository.CodeRespository">
+            <summary>
+            CodeService實作
+            </summary>
+        </member>
+        <member name="M:Report.Respository.CodeRespository.CreatedObject_GetPropertyStr(System.Collections.Generic.List{Report.DB_ColumnInfo})">
+            <summary>
+            依傳入的欄位資訊產生物件的屬性代碼
+            </summary>
+            <param name="cols"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Respository.Common.Sample.sample">
+            <summary>
+            範例代碼
+            </summary>
+        </member>
+        <member name="M:Report.DBHelpExt.SetInsertQty(Avary.Utils.DB.DBHelper,System.Int32)">
+            <summary>
+            設定單次Insert插入筆數，預設200
+            </summary>
+            <param name="qty"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.CreateTransaction(Avary.Utils.DB.DBHelper)">
+            <summary>
+            創建交易區塊
+            </summary>
+            <param name="db"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.ColseTransaction(Avary.Utils.DB.DBHelper)">
+            <summary>
+            結束交易區塊
+            </summary>
+            <param name="db"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.Commit(Avary.Utils.DB.DBHelper)">
+            <summary>
+            提交
+            </summary>
+            <param name="db"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.Rollback(Avary.Utils.DB.DBHelper)">
+            <summary>
+            回滾
+            </summary>
+            <param name="db"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.ExecuteCommand(Avary.Utils.DB.DBHelper,System.String)">
+            <summary>
+            執行語句
+            </summary>
+            <param name="db"></param>
+            <param name="CmdStr"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.ExecuteCommand(Avary.Utils.DB.DBHelper,System.Collections.Generic.List{System.String})">
+            <summary>
+            執行語句
+            </summary>
+            <param name="db"></param>
+            <param name="CmdStr"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.Dispose(Avary.Utils.DB.DBHelper)">
+            <summary>
+            釋放連線
+            </summary>
+            <param name="db"></param>
+        </member>
+        <member name="M:Report.DBHelpExt.InsertTable(Avary.Utils.DB.DBHelper,System.Object,System.String,System.Boolean)">
+            <summary>
+            將list或object插入數據庫
+            </summary>
+            <param name="db"></param>
+            <param name="Datas">資料對象</param>
+            <param name="TableName">表名</param>
+            <param name="AutoCommit">是否自動提交</param>
+        </member>
+        <member name="M:Report.DBHelpExt.UpdateTable(Avary.Utils.DB.DBHelper,System.Object,System.String,System.Boolean)">
+            <summary>
+            依list或object修改數據庫
+            </summary>
+            <param name="db"></param>
+            <param name="Datas">資料對象</param>
+            <param name="TableName">表名</param>
+            <param name="AutoCommit">是否自動提交</param>
+        </member>
+        <member name="M:Report.DBHelpExt.DeleteTable(Avary.Utils.DB.DBHelper,System.Object,System.String,System.Boolean)">
+            <summary>
+            依list或object數據庫
+            </summary>
+            <param name="db"></param>
+            <param name="Datas">資料對象</param>
+            <param name="TableName">表名</param>
+            <param name="AutoCommit">是否自動提交</param>
+        </member>
+        <member name="M:Report.DBHelpExt.GetPropertys(System.Object)">
+            <summary>
+            將物件轉成Dictionary
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Report.Extension">
+            <summary>
+            擴充靜態方法
+            </summary>
+        </member>
+        <member name="M:Report.Extension.ToObject``1(System.String)">
+            <summary>
+            將Json字串轉成指定類型
+            </summary>
+            <typeparam name="T">指定類型</typeparam>
+            <param name="Content">Json字串</param>
+            <returns></returns>
+        </member>
+        <member name="P:Report.Extension.GetConnectionStrings">
+            <summary>
+            取得WebConfig連線字段資訊
+            </summary>
+        </member>
+        <member name="M:Report.Extension.GetTables(System.String)">
+            <summary>
+            取得DB表清單
+            </summary>
+        </member>
+        <member name="M:Report.Extension.GetColumns(System.String,System.String)">
+            <summary>
+            取得欄位資訊
+            </summary>
+        </member>
+        <member name="M:Report.Extension.GetSampleData(System.String,System.String)">
+            <summary>
+            取得範例資料
+            </summary>
+            <param name="DBName"></param>
+            <param name="TBName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Extension.ChangeClassTo``1(System.Object,System.Collections.Generic.List{Report.ObjectMappingData},System.Boolean)">
+            <summary>
+            資料集合類型轉換方法，共有三種模式
+            <para>1.相同屬性名自動對映</para>
+            <para>__傳入參數：(資料集合)</para>
+            <para>2.相同屬性名自動對映且依照手動對映集合修改</para>
+            <para> __傳入參數：(資料集合,手動對映之資料集合)</para>
+            <para>3.供依照手動對映集合進行對映</para>
+            <para>__傳入參數：(資料集合,手動對映之資料集合,false)</para>
+            </summary>
+            <typeparam name="T">要轉換的類型</typeparam>
+            <param name="ls">來源資料集合</param>
+            <param name="MappingData">手動對映之資料集合(預設為null)</param>
+            <param name="AutoMapping">是否自動對映(預設為true)</param>
+            <returns></returns>
+        </member>
+        <member name="T:Report.MyException">
+            <summary>
+            擴充Exception建構方法
+            </summary>
+        </member>
+        <member name="M:Report.MyException.#ctor(System.String,System.String)">
+            <summary>
+            實現統一異常訊息回傳
+            </summary>
+            <param name="ErrorCode">異常代碼</param>
+            <param name="ErrorMessage">異常訊息</param>
+        </member>
+        <member name="T:Report.Service.CodeService">
+            <summary>
+            代碼相關服務
+            </summary>
+        </member>
+        <member name="M:Report.Service.CodeService.GetConnectionStrings">
+            <summary>
+            取得DB連線清單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Service.CodeService.GetTables(Report.IRequest)">
+            <summary>
+            取得DB Table清單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Service.CodeService.GetColumns(Report.IRequest)">
+            <summary>
+            取得DB Column清單及程式碼
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Report.DataGridColumns">
+            <summary>
+            EasyUI DataGrid Columns格式
+            </summary>
+        </member>
+        <member name="P:Report.Column.title">
+            <summary>
+            列的标题文本。
+            </summary>
+        </member>
+        <member name="P:Report.Column.field">
+            <summary>
+            列的字段名。
+            </summary>
+        </member>
+        <member name="P:Report.Column.width">
+            <summary>
+            列的宽度。如果未定义，则宽度会自动扩展以适应它的内容。没有定义宽度将会降低性能。
+            </summary>
+        </member>
+        <member name="P:Report.Column.rowspan">
+            <summary>
+            指示一个单元格占据多少行。
+            </summary>
+        </member>
+        <member name="P:Report.Column.colspan">
+            <summary>
+            指示一个单元格占据多少列。
+            </summary>
+        </member>
+        <member name="P:Report.Column.align">
+            <summary>
+            指示如何对齐该列的数据，可以用 'left'、'right'、'center'。
+            </summary>
+        </member>
+        <member name="P:Report.Column.halign">
+            <summary>
+            指示如何对齐该列的头部，可能的值：'left'、'right'、'center'。如果没有分配值，则头部对齐方式将与通过 'align' 属性定义的数据对齐方式一致。该属性自版本 1.3.2 起可用。
+            </summary>
+        </member>
+        <member name="P:Report.Column.sortable">
+            <summary>
+            设置为 true，则允许该列被排序。
+            </summary>
+        </member>
+        <member name="P:Report.Column.order">
+            <summary>
+            默认的排序顺序，只能用 'asc' 或 'desc'。该属性自版本 1.3.2 起可用。
+            </summary>
+        </member>
+        <member name="P:Report.Column.hidden">
+            <summary>
+            设置为 true，则隐藏该列。
+            </summary>
+        </member>
+        <member name="P:Report.Column.checkbox">
+            <summary>
+            设置为 true，则显示复选框。复选框有固定宽度。
+            </summary>
+        </member>
+        <member name="M:Report.Ext.TableEdit(Avary.Utils.DB.DBHelper,System.String,System.String)">
+            <summary>
+            EasyUi Datagrid EditModule方法封裝
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="Datas">封裝資料</param>
+            <param name="TableName">表名</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.SetOption(Report.RPTFt_QC)">
+            <summary>
+            取已配置數據的RPTFt_QC對象設定相關格式
+            </summary>
+            <param name="obj"></param>
+        </member>
+        <member name="M:Report.Ext.SetOption(Report.RPTWIP_QC)">
+            <summary>
+            取已配置數據的RPTWIP_QC對象設定相關格式
+            </summary>
+            <param name="obj"></param>
+        </member>
+        <member name="M:Report.Ext.ExecuteDataGrid_new(Avary.Utils.DB.DBHelper,System.String,System.String[])">
+            <summary>
+            下面這個方法，劉凱雲添加的。（比如我的列是：specID,需要看到的列頭是：工序代碼）所以將表格的title由參數傳過來，然後列的Field是數據庫查詢語句的列名。這是一種比較好的方式！！！
+            </summary>
+            <param name="db"></param>
+            <param name="SqlCmd"></param>
+            <param name="titleNameArr">表格的列名</param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Report.Ext.ExecuteDataList(Avary.Utils.DB.DBHelper,System.String)" -->
+        <member name="M:Report.Ext.ToDataList(System.Data.DataTable)">
+            <summary>
+            DataTable轉換成DataGrid不分頁格式
+            </summary>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ExecutePageData(Avary.Utils.DB.DBHelper,System.String,System.Int32,System.Int32)">
+            <summary>
+            讀取數據庫資料，並轉換成DataGrid分頁格式
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="SqlCmd">查詢指令</param>
+            <param name="row">每頁資料筆數</param>
+            <param name="page">第幾頁</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToPageData(System.Data.DataTable,System.Int32,System.Int32)">
+            <summary>
+            將DataTable轉換成DataGrid分頁格式
+            </summary>
+            <param name="Datas">數據源</param>
+            <param name="row">每頁資料筆數</param>
+            <param name="page">第幾頁</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ExecuteComboboxItem(Avary.Utils.DB.DBHelper,System.String,System.String)">
+            <summary>
+            讀取數據庫資料，並轉成Combobox物件格式
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="TableName">表格名稱</param>
+            <param name="ColumnName">欄位名稱</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToComboboxFt(System.Data.DataTable,System.String)">
+            <summary>
+            讀取數據庫資料，並轉成Combobox物件格式
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="TableName">表格名稱</param>
+            <param name="ColumnName">欄位名稱</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.InsertDataTable(Avary.Utils.DB.DBHelper,System.Data.DataTable)">
+            <summary>
+            DataTable批量插入數據庫
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="tb">欲插入的DataTable數據源，TableName必需與數據庫表名相同</param>
+        </member>
+        <member name="M:Report.Ext.OperationData(Avary.Utils.DB.DBHelper,System.Collections.Generic.List{System.String})">
+            <summary>
+            批量處理數據庫語句
+            </summary>
+            <param name="db"></param>
+            <param name="list"></param>
+        </member>
+        <member name="M:Report.Ext.ReadExcel(System.Web.HttpPostedFileBase)">
+            <summary>
+            讀取上傳的Excl檔，並轉成DataTable
+            </summary>
+            <param name="file">上傳的檔案流</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.GetValueTypeForXLS(NPOI.HSSF.UserModel.HSSFCell)">
+            <summary>
+            获取单元格类型(xls)
+            </summary>
+            <param name="cell"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ReadExcel2007(System.IO.Stream)">
+            <summary>
+            将Excel文件中的数据读出到DataTable中(xlsx)
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.GetValueTypeForXLSX(NPOI.XSSF.UserModel.XSSFCell)">
+            <summary>
+            获取单元格类型(xlsx)
+            </summary>
+            <param name="cell"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToExcelStream(System.Data.DataTable)">
+            <summary>
+            将DataTable数据导出到Excel文件中(xls)
+            </summary>
+            <param name="dt"></param>
+        </member>
+        <member name="M:Report.Ext.ToExcelStream(System.Data.DataTable,System.String)">
+            <summary>
+            将DataTable数据导出到Excel文件中(xls)
+            </summary>
+            <param name="dt"></param>
+            <param name="Column">標題名稱(以逗號分隔)</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToExcelStreamNew(System.Data.DataTable,System.String)">
+            <summary>
+            處理行數超出：65535的情況
+            </summary>
+            <param name="dt"></param>
+            <param name="Column"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToVertical(System.String)">
+            <summary>
+            將字段轉成Html垂直顯示
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToVertical_n(System.String)">
+            <summary>
+            將字段轉成\n垂直顯示
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ToInt(System.String)">
+            <summary>
+            字段轉整數，若轉換失數則回傳0
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ExecuteComboboxItem(Avary.Utils.DB.DBHelper,System.String,System.String,System.String)">
+            <summary>
+            讀取數據庫資料，並轉成Combobox物件格式  --xyw
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="TableName">表格名稱</param>
+            <param name="ColumnName">欄位名稱</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.ExecuteComboboxItem(Avary.Utils.DB.DBHelper,System.String,System.String,System.String,System.String)">
+            <summary>
+            讀取數據庫資料，並轉成Combobox物件格式（需要綁定三個欄位，值是有兩個欄位通過 ---  拼接起來）  --xyw
+            </summary>
+            <param name="db">數據庫服務</param>
+            <param name="TableName">表格名稱</param>
+            <param name="ColumnName">欄位名稱</param>
+            <param name="ColumnValue1">欄位值1</param>
+            <param name="ColumnValu21">欄位值2</param>
+            <returns></returns>
+        </member>
+        <member name="M:Report.Ext.getProcedureDataTable(Avary.Utils.DB.DBHelper,System.String,System.Collections.Generic.List{System.String[]})">
+             <summary>
+            getProcedureDataTable方法封裝--執行存儲過程--返回dataTable
+             </summary>
+             <param name="db">數據庫服務</param>
+             <param name="Datas">封裝資料</param>
+             <param name="TableName">表名</param>
+             <returns></returns>
+        </member>
+        <member name="M:Report.Ext.impleProcedureDataTable(Avary.Utils.DB.DBHelper,System.String,System.Collections.Generic.List{System.String[]})">
+             <summary>
+            impleProcedureDataTable方法封裝--執行存儲過程--返回執行結果
+             </summary>
+             <param name="db">數據庫服務</param>
+             <param name="Datas">封裝資料</param>
+             <param name="TableName">表名</param>
+             <returns></returns>
+        </member>
+        <member name="P:Report.eChartsFt._title.left">
+            <summary>
+            left 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'left', 'center', 'right'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._title.top">
+            <summary>
+            top 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'top', 'middle', 'bottom'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._title.right">
+            <summary>
+            right 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._title.bottom">
+            <summary>
+            bottom 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._grid.left">
+            <summary>
+            left 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'left', 'center', 'right'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._grid.top">
+            <summary>
+            top 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'top', 'middle', 'bottom'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._grid.right">
+            <summary>
+            right 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._grid.bottom">
+            <summary>
+            bottom 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.width">
+            <summary>
+            图例组件的宽度。默认自适应。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.height">
+            <summary>
+            图例组件的高度。默认自适应。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.orient">
+            <summary>
+            图例列表的布局朝向。可选：'horizontal'、'vertical'
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.left">
+            <summary>
+            left 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'left', 'center', 'right'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.top">
+            <summary>
+            top 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比，也可以是 'top', 'middle', 'bottom'。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.right">
+            <summary>
+            right 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._legend.bottom">
+            <summary>
+            bottom 的值可以是像 20 这样的具体像素值，可以是像 '20%' 这样相对于容器高宽的百分比
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.show">
+            <summary>
+            是否显示刻度标签。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.interval">
+            <summary>
+            坐标轴刻度标签的显示间隔，在类目轴中有效。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.inside">
+            <summary>
+            刻度标签是否朝内，默认朝外。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.rotate">
+            <summary>
+            刻度标签旋转的角度，在类目轴的类目标签显示不下的时候可以通过旋转防止标签之间重叠(旋转的角度从 -90 度到 90 度。)。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.margin">
+            <summary>
+            刻度标签与轴线之间的距离。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisLabel.formatter">
+             <summary>
+             刻度标签的内容格式器，支持字符串模板和回调函数两种形式。<para></para>
+            使用字符串模板，模板变量为刻度默认标签 {value}<para></para>
+            formatter: '{value} kg'<para></para>
+            使用函数模板，函数参数分别为刻度数值（类目），刻度的索引<para></para>
+            formatter: function (value, index) {<para></para>
+            格式化成月/日，只在第一个刻度显示年份<para></para>
+            var date = new Date(value);<para></para>
+            var texts = [(date.getMonth() + 1), date.getDate()];<para></para>
+            if (index === 0) {<para></para>
+            texts.unshift(date.getYear());<para></para>
+            }<para></para>
+            return texts.join('/');<para></para>
+            }<para></para>
+             </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:Report.eChartsFt._axisLabel.showMinLabel" -->
+        <!-- Badly formed XML comment ignored for member "P:Report.eChartsFt._axisLabel.showMaxLabel" -->
+        <member name="P:Report.eChartsFt._yAxis.type">
+            <summary>
+            'value' 数值轴，适用于连续数据。<para></para>
+            'category' 类目轴，适用于离散的类目数据，为该类型时必须通过 data 设置类目数据。<para></para>
+            'time' 时间轴，适用于连续的时序数据，与数值轴相比时间轴带有时间的格式化，在刻度计算上也有所不同，例如会根据跨度的范围来决定使用月，星期，日还是小时范围的刻度。<para></para>
+            'log' 对数轴。适用于对数数据。<para></para>
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._series.min">
+            <summary>
+            最小的数据值，映射到
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._series.max">
+            <summary>
+            最大的数据值，映射到
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._series.splitNumber">
+            <summary>
+            仪表盘刻度的分割段数
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._series.radius">
+            <summary>
+            仪表盘半径，可以是相对于容器高宽中较小的一项的一半的百分比，也可以是绝对的数值。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.show">
+            <summary>
+            是否显示详情。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.width">
+            <summary>
+            详情宽度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.height">
+            <summary>
+            详情高度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.backgroundColor">
+            <summary>
+            详情背景色。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.borderWidth">
+            <summary>
+            详情边框宽度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.borderColor">
+            <summary>
+            详情边框颜色。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.offsetCenter">
+            <summary>
+            【定位】<para></para>
+            相对于仪表盘中心的偏移位置，数组第一项是水平方向的偏移，第二项是垂直方向的偏移。可以是绝对的数值，也可以是相对于仪表盘半径的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._detail.textStyle">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._splitLine.show">
+            <summary>
+            是否显示刻度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._splitLine.length">
+            <summary>
+            刻度线长。支持相对半径的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisTick.show">
+            <summary>
+            是否显示刻度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisTick.splitNumber">
+            <summary>
+            分隔线之间分割的刻度数。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._axisTick.length">
+            <summary>
+            刻度线长。支持相对半径的百分比。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._lineStyle.color">
+            <summary>
+            仪表盘的轴线可以被分成不同颜色的多段。每段的结束位置和颜色可以通过一个数组来表示。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._lineStyle.width">
+            <summary>
+            轴线宽度。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._lineStyle.opacity">
+            <summary>
+            图形透明度。支持从 0 到 1 的数字，为 0 时不绘制该图形。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._normal.position">
+             <summary>
+             標籤位置<para></para>
+             'top'<para></para>
+            'left'<para></para>
+            'right'<para></para>
+            'bottom'<para></para>
+            'inside'<para></para>
+            'insideLeft'<para></para>
+            'insideRight'<para></para>
+            'insideTop'<para></para>
+            'insideBottom'<para></para>
+            'insideTopLeft'<para></para>
+            'insideBottomLeft'<para></para>
+            'insideTopRight'<para></para>
+            'insideBottomRight'<para></para>
+             </summary>
+        </member>
+        <member name="P:Report.eChartsFt._normal.formatter">
+            <summary>
+            模板变量有 {a}、{b}、{c}，分别表示系列名，数据名，数据值，例：{c}%。
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._normal.type">
+            <summary>
+            'solid'、'dashed'、'dotted'
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._textStyle.color">
+            <summary>
+             文字的颜色預設：'#333'
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._textStyle.fontStyle">
+            <summary>
+            文字字体的风格(normal、italic、oblique)
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._textStyle.fontWeight">
+            <summary>
+            文字字体的粗细(normal、bold、bolder、lighter、100 | 200 | 300 | 400...)
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._textStyle.fontFamily">
+            <summary>
+            文字的字体系列，default: 'sans-serif'
+            </summary>
+        </member>
+        <member name="P:Report.eChartsFt._textStyle.fontSize">
+            <summary>
+            文字的字体大小，default: 12
+            </summary>
+        </member>
+        <member name="M:Report.SysService.PublicJS">
+            <summary>
+            取得公用的JavaScript字串
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

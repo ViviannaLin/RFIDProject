@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8" />
+    <title>NFC Reader</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript" src="../../Scripts/EasyUI/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .title {
+            color: #005757;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .desc {
+            color: #009393;
+            margin-bottom: 16px;
+        }
+
+        .danger {
+            color: #c0392b;
+        }
+
+        .ok {
+            color: #1f8b4c;
+        }
+
+        #status {
+            margin-top: 12px;
+        }
+
+        #result {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 4px;
+            min-height: 48px;
+        }
+
+        .mono {
+            font-family: Consolas, monospace;
+        }
+
+        button {
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        th {
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">NFC 讀取（Android Chrome）</div>
+        <div class="desc">
+            - 需在 HTTPS 站台上執行（或裝置本機 localhost）<br />
+            - 點選「開始掃描」後，將卡片貼近裝置背面
+        </div>
+
+        <div id="envCheck" class="danger"></div>
+
+        <div style="margin-top: 8px;">
+            <button id="btnStart">開始掃描</button>
+            <button id="btnStop" disabled>停止掃描</button>
+        </div>
+
+        <div id="status">狀態：尚未啟動</div>
+
+        <div id="result">
+            <div><b>最新結果</b></div>
+            <div id="last" class="mono"></div>
+        </div>
+
+        <table id="history">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>序號(serialNumber)</th>
+                    <th>Payload</th>
+                    <th>上傳結果</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        (function () {
+            var $env = $('#envCheck');
+            var $status = $('#status');
+            var $last = $('#last');
+            var $history = $('#history tbody');
+            var startBtn = document.getElementById('btnStart');
+            var stopBtn = document.getElementById('btnStop');
+
+            var controller = null;     // AbortController
+            var ndef = null;           // NDEFReader
+            var isScanning = false;
+
+            // 基本環境檢查
+            var secureOK = (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+            if (!secureOK) {
+                $env.text('此頁面未在 HTTPS 或 localhost 下執行，Web NFC 將無法使用。請改用 HTTPS。');
+            } else if (!('NDEFReader' in window)) {
+                $env.text('此裝置或瀏覽器不支援 Web NFC。請使用 Android + Chrome 並更新至最新版本。');
+            } else {
+                $env.html('<span class="ok">環境檢查通過，可使用 Web NFC。</span>');
+            }
+
+            startBtn.addEventListener('click', async function () {
+                if (!secureOK || !('NDEFReader' in window)) {
+                    $status.html('<span class="danger">無法啟動：不支援或非安全環境</span>');
+                    return;
+                }
+                try {
+                    controller = new AbortController();
+                    ndef = new NDEFReader();
+                    // 設定監聽：每次讀到卡片就會觸發
+                    ndef.addEventListener('reading', onReading);
+                    ndef.addEventListener('readingerror', function () {
+                        $status.html('<span class="danger">讀取失敗，請重新靠卡</span>');
+                    });
+
+                    await ndef.scan({ signal: controller.signal });
+                    isScanning = true;
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    $status.text('狀態：等待靠卡中...');
+                } catch (err) {
+                    $status.html('<span class="danger">啟動失敗：</span>' + htmlEncode(err.message || err));
+                }
+            });
+
+            stopBtn.addEventListener('click', function () {
+                try {
+                    if (controller) controller.abort();
+                } catch (_) { }
+                isScanning = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                $status.text('狀態：已停止掃描');
+            });
+
+            async function onReading(ev) {
+                try {
+                    var serial = ev.serialNumber || '';
+                    var payloads = [];
+
+                    // 解析 NDEF 訊息
+                    for (var i = 0; i < ev.message.records.length; i++) {
+                        var rec = ev.message.records[i];
+                        var dataStr = '';
+                        try {
+                            if (rec.recordType === 'text') {
+                                var enc = rec.encoding || 'utf-8';
+                                dataStr = new TextDecoder(enc).decode(rec.data);
+                            } else if (rec.recordType === 'url') {
+                                dataStr = new TextDecoder('utf-8').decode(rec.data);
+                            } else {
+                                // 其他類型以 hex/utf-8 嘗試
+                                dataStr = new TextDecoder('utf-8').decode(rec.data);
+                            }
+                        } catch (e) {
+                            dataStr = '[解析失敗]';
+                        }
+                        payloads.push(dataStr);
+                    }
+
+                    var joined = payloads.join(' | ');
+                    var now = dateStr();
+
+                    // 顯示最新結果
+                    $last.html(
+                        '時間: ' + now + '<br/>' +
+                        '序號: ' + htmlEncode(serial) + '<br/>' +
+                        'Payload: ' + htmlEncode(joined)
+                    );
+
+                    // 上傳至後端（沿用既有 Controller：/RFIDReader/ReceiveNFC）
+                    $.ajax({
+                        url: '../../RFIDReader/ReceiveNFC',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: { rfid: joined, sn: serial },
+                        success: function (data) {
+                            var ok = false, msg = '';
+                            try {
+                                var obj = (typeof data === 'string') ? JSON.parse(data) : data;
+                                if (typeof obj === 'string') obj = JSON.parse(obj);
+                                ok = !!obj.Success;
+                                msg = obj.Message || '';
+                            } catch (e) {
+                                msg = '回傳解析失敗：' + (e.message || e);
+                            }
+                            appendHistory(now, serial, joined, ok, msg);
+                        },
+                        error: function (xhr) {
+                            appendHistory(now, serial, joined, false, xhr.responseText || xhr.statusText || '未知錯誤');
+                        }
+                    });
+                } catch (err) {
+                    $status.html('<span class="danger">處理失敗：</span>' + htmlEncode(err.message || err));
+                }
+            }
+
+            function appendHistory(time, serial, payload, ok, msg) {
+                var tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + htmlEncode(time) + '</td>' +
+                    '<td class="mono">' + htmlEncode(serial) + '</td>' +
+                    '<td class="mono">' + htmlEncode(payload) + '</td>' +
+                    '<td>' + (ok ? '<span class="ok">成功</span>' : '<span class="danger">失敗</span>') +
+                    (msg ? (' - ' + htmlEncode(msg)) : '') + '</td>';
+                $history.prepend(tr);
+            }
+
+            function htmlEncode(s) {
+                return String(s || '').replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function dateStr() {
+                var d = new Date();
+                var z = function (n) { return (n < 10 ? '0' : '') + n; };
+                return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' +
+                    z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds());
+            }
+        })();
+    </script>
+</body>
+</html>

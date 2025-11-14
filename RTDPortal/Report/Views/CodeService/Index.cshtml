@@ -1,0 +1,148 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    @*加載相關插件*@
+    <meta name="viewport" content="width=device-width" />
+    <title>CodeServiceMain</title>
+
+    <link rel="stylesheet" type="text/css" href="~/Scripts/EasyUI/themes/bootstrap/easyui.css" />
+    <link rel="stylesheet" type="text/css" href="~/Scripts/EasyUI/themes/icon.css" />
+    <link href="~/Scripts/Easyui/themes/color.css" rel="stylesheet" />
+    <script type="text/javascript" src="~/Scripts/EasyUI/jquery.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/EasyUI/jquery.easyui.min.js"></script>
+    <script src="~/Scripts/echarts/echarts.js"></script>
+    <script src="~/Scripts/Easyui/locale/easyui-lang-zh_TW.js"></script>
+    <script src="~/SysService/PublicJS"></script>
+</head>
+<body class="easyui-layout" data-options="fit:true">
+    @*左側區塊*@
+    <div data-options="region:'west'" style="width:15%;text-align:center">
+        @*Table列表*@
+        <table id="Tables"></table>
+        @*Table列表內功能列表*@
+        <div id="TablesToolbar">
+            @*下拉選單*@
+            <input id="DbConn" />
+        </div>
+    </div>
+
+    @*中間區塊*@
+    <div region="center" style="width:55%">
+        @*欄位列表*@
+        <div style="height:65%">
+            <table id="Columns"></table>
+        </div>
+        @*範例資料*@
+        <div style="height:35%">
+            <table id="Datas"></table>
+        </div>
+        
+    </div>
+
+    @*右側區塊*@
+    <div region="east" style="width:20%">
+        @*程式代碼顯示位置*@
+        <input id="Textbox" /> >
+    </div>
+
+    <script>
+        //公用變數，存值傳參用
+        var ColumnInfo = {};
+
+
+
+        //當頁面元素加載完成後執行區塊
+        $(function () {
+
+            console.log(API('CodeService/GetConnections'));
+
+            //Textbox控件
+            $('#Textbox').textbox({
+                fit: true,//最大化
+                multiline: true,//多行參數
+            })
+
+            //Combobox下拉控件
+            $('#DbConn').combogrid({
+                idField: 'Name',//id綁定
+                textField: 'Name',//文字綁定
+                label: 'DB Connection',//標籤名
+                width: '100%',//寬度
+                panelWidth: '350px',//下拉框寬度
+                singleSelect: true,//單選
+                //下拉欄位
+                columns: [[
+                         { field: 'Name', title: 'DB Name', align: 'left' },
+                         { field: 'Type', title: 'Type', align: 'left' }
+                ]],
+                data: API('CodeService/GetConnections').Content,//綁定資料
+                //下拉項目變更時事件
+                onChange: function (newValue, oldValue) {
+                    //清空欄位列表
+                    $('#Columns').datagrid('loadData', [])
+                    $('#Tables').datagrid('loadData', [])
+                    //將數據庫名稱存入公用變量
+                    ColumnInfo.TableInfo = { DBInfo: { Name: newValue } };
+
+                    console.log(API('CodeService/GetTables', { Content: JSON.stringify(ColumnInfo) }).Content);
+                    //加載Table列表，數據源來自API回傳結果
+                    $('#Tables').datagrid('loadData', API('CodeService/GetTables', { Content: JSON.stringify(ColumnInfo) }).Content);
+                }
+            });
+
+            //Table列表
+            $('#Tables').datagrid({
+                title: 'Tables',//標題
+                fit: true,//最大化
+                singleSelect: true,//單選
+                toolbar: '#TablesToolbar',//綁定工具列表
+                //欄位
+                columns: [[
+                       { field: 'TableName', title: 'Table Name', align: 'left', width: 250 },
+                       { field: 'comments', title: 'Comment', align: 'left', width: 300 }
+                ]],
+                //擊點欄位事件
+                onClickRow: function (ind, row) {
+                    //將欄位名稱存入公用變量
+                    ColumnInfo.TableInfo.TableName = row.TableName;
+                    //向API請求資料
+                    var Result = API('CodeService/GetColumns', { Content: JSON.stringify(ColumnInfo) });
+                    console.log(Result);
+                    //將欄位結果加載到DataGrid
+                    $('#Columns').datagrid('loadData', Result.Content.ColumnData);
+                    //將範例資料結果加載到DataGrid
+                    $('#Datas').datagrid({
+                        title: 'Datas',//標題
+                        fit: true,//最大化
+                        singleSelect: true,//單選
+                        //欄位
+                        columns: [Result.Content.SampleData.Column],
+                        //data: Result.Content.SampleData.Data
+                    })
+                    //將程式代碼加載到Textbox
+                    $('#Textbox').textbox('setText', Result.Content.ColumnCode);
+                }
+            })
+
+            //Columns列表
+            $('#Columns').datagrid({
+                title: 'Columns',//標題
+                fit: true,//最大化
+                singleSelect: true,//單選
+                //欄位
+                columns: [[
+                       { field: 'COLUMN_NAME', title: 'Column Name', align: 'left', width: 200 },
+                       { field: 'DATA_TYPE', title: 'Data Type', align: 'left', width: 100 },
+                       { field: 'NULLABLE', title: 'Is Null', align: 'left', width: 80 },
+                       { field: 'COMMENTS', title: 'Comment', align: 'left' }
+                ]]
+            })
+        })
+    </script>
+</body>
+</html>

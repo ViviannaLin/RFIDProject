@@ -1,0 +1,357 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>设备点检表</title>
+    <!--<link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/bootstrap/easyui.css" />-->
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/metro/easyui.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/icon.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/mobile.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/bootstrap-4.5.3-dist/css/bootstrap.min.css" />
+    <!--<link href="../Scripts/Easyui/themes/color.css" rel="stylesheet" />-->
+    <script src="../Scripts/Easyui-1.7/jquery.min.js" type="text/javascript"></script>
+    <script src="../Scripts/Easyui-1.7/jquery.easyui.min.js" type="text/javascript"></script>
+    <!--<script src="../Scripts/Easyui-1.7/jquery.edatagrid.js"></script>
+    <script src="../Scripts/EasyUI/locale/easyui-lang-zh_TW.js" type="text/javascript"></script>-->
+    <script src="../Scripts/Easyui/jquery.easyui.mobile.js"></script>
+    <script src="../Scripts/echaets5.0.0/echarts.js"></script>
+    <script src="../SysService/PublicJS"></script>
+    <style>
+       .textbox .textbox-text{
+            font-size: 20px;
+        }
+       .textbox .textbox-prompt{
+            font-size: 20px;
+        }
+       .textbox .textbox-label span{
+            font-size: 20px;
+        }
+       .combobox-item{
+           font-size:30px;
+       }
+       input.submitbut{
+          width:100%;
+          height:50px;
+          border: 2px cadetblue solid;
+          color: cadetblue;
+          background:white;
+          background-repeat: repeat-x;
+          background-repeat: repeat-x;
+          -moz-border-radius: 5px 5px 5px 5px;
+          -webkit-border-radius: 5px 5px 5px 5px;
+          border-radius: 5px 5px 5px 5px;
+          font-family:'Microsoft JhengHei';
+          cursor:pointer;
+          font-size:20px;
+          float:left;
+          margin-left:20%;
+       }
+       input.submitbut:hover{
+          width:100%;
+          height:50px;
+          border: 2px solid;
+          filter: none;
+          border-color:white;
+          background-color:cadetblue;
+          font-size:20px;
+          color:white;
+       }
+    </style>
+</head>
+
+<body>
+        <div class="easyui-navpanel" style="position:relative;padding:50px">
+            <header>
+                <div class="m-toolbar">
+                    <div region="left" style="position:relative;width:100%;height:100px" >
+                        <a href="../RPT/ZZ_EquipmentCheck.html" class="easyui-linkbutton" style="width:50px;height:50px;">返回首頁</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" plain="true" outline="true" onclick="$('#ff').form('reset')"  style="width:50px;height:50px;">Reset</a>
+                    </div>
+                </div>
+            </header>
+            <form id="Frm" method="post" enctype="multipart/form-data" style="padding-left:7%;width:100%;">
+                <div id="info">
+                    <input id="lot" type="text" style="width:200px" />&nbsp;&nbsp;&nbsp;&nbsp;
+                    <input id="employee" type="text" style="width:300px" />&nbsp;&nbsp;&nbsp;&nbsp;
+                    <input id="wdsn" type="text" style="width:500px" />
+                    <input id="Parameter" type="hidden">
+                    
+                </div>
+                <p></p>
+                
+                <div id="wds" style="width:100%;"></div>
+                <br /><br />
+                <input class="submitbut" role="button" style="width:100%;" value="提交" id="submit">
+            </form>
+        </div>
+    </body>    
+</html>
+<script type="text/javascript">
+    //function validateFloat() {
+    //    if (this.value.indexOf(".") + 1 > 1) {
+    //        if (this.value.length - (this.value.indexOf(".") + 1) != 4) {
+    //            alert("小数点位数不符合");
+    //        }
+    //    }
+    //    else if (this.value != "" || this.value!=null)
+    //        alert("not float");
+    //}
+    $(function () {
+        var wds = getQueryString("wds");
+        var lot = getQueryString("lot");
+        var employee = getQueryString("employee");
+        $('#submit').linkbutton({
+            iconCls: 'icon-submit',
+            width: '40%',
+        });
+        $("#lot").textbox({
+            label: '设备:',
+            labelWidth: '50px',
+            value: lot,
+            disabled:true
+        });
+        $("#lot_extra").textbox({
+            label: '批次:',
+            labelWidth: '50px',
+            value: ""
+        });
+       
+        $("#wdsn").textbox({
+            label: '數據採集項目集:',
+            labelWidth: '150px',
+            value: wds,
+            disabled: true
+        });
+        $("#employee").textbox({
+            label: '工號:',
+            labelWidth: '50px',
+            value:"",
+            disabled: false,
+            required: true
+        });
+                       
+        $('#submit').bind('click', function () {
+            loadpage();
+        });
+        loadForm(wds, lot);
+        
+    });
+    function loadForm(wds, lot) {
+        $.ajax({
+            //url: '../ZZ_LotWipDataForm/GetData_wds?wds=' + "中粗化设备参数点检表",
+            url: '../ZZ_EquipmentCheckForm/GetData_wds?wds=' + wds + ',' + lot,
+            type: "Post",
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            data: "",
+            success: function (data) {
+
+                var str = "";
+                var probase = "";
+                var uom = "";
+
+                for (i = 0; i < data.length; i++) {
+                    var isrequire = data[i]["ischecked"] == 1 ? true : false;
+                    uom = data[i]["uom"];
+                    if (data[i]["probase"] != null)
+                        probase = data[i]["probase"];
+                    else
+                        probase = "";
+                    //0810修改inpit id，<input id="' + data[i]["wdsid"] 新增 i，有重複的採集項目，從資料庫抓出的數據會覆蓋掉之前已經抓取欄位的值
+                    if (data[i]["type"] == 'NUMBER' && isrequire == true)
+                        str += '<span style="font-size:20px">' + data[i]["name"] + ':</span>&nbsp;&nbsp;<input data-max="' + data[i]["limitlength"] + '" id="' + data[i]["wdsid"] + i + '" class="easyui-textbox" style="width:40%;font-size: 20pt">&nbsp;&nbsp;<span style="font-size:20px">' + uom + '   ' + probase + '</span><p></p>';
+                    else if (data[i]["type"] == 'STRING' || data[i]["type"] == 'BOOLEAN') {
+                        str += '<span style="font-size:20px">' + data[i]["name"] + ':</span>&nbsp;&nbsp;<input data-max="' + data[i]["limitlength"] + '" id="' + data[i]["wdsid"] + i + '"  style="width:40%;font-size: 3000pt">&nbsp;&nbsp;<span style="font-size:20px">' + uom + '   ' + probase + '</span><p></p>';
+                    }
+                    else
+                        str += '<span style="font-size:20px">' + data[i]["name"] + ':</span>&nbsp;&nbsp;<input data-max="' + data[i]["limitlength"] + '" id="' + data[i]["wdsid"] + i + '" style="width:40%;font-size: 100pt">&nbsp;&nbsp;<span style="font-size:20px">' + uom + '   ' + probase + '</span><p></p>';
+                }
+                $("#wds").html(str);
+                for (i = 0; i < data.length; i++) {
+                    var range = "";
+                    /*if (data[i]["minvalue"] != "" && data[i]["maxvalue"] != "")
+                        range = data[i]["minvalue"] + '~' + data[i]["maxvalue"];
+                    else if (data[i]["minvalue"] != "" && data[i]["maxvalue"] == "")
+                        range = data[i]["minvalue"] + '~';
+                    else if (data[i]["minvalue"] == "" && data[i]["maxvalue"] != "")
+                        range = '~' + data[i]["maxvalue"];*/
+
+                    var isrequire = data[i]["ischecked"] == 1 ? true : false;
+                    //0810修改inpit id，"#" + data[i]["wdsid"] 新增 i，避免從後台的數值覆蓋掉之前採集項目一樣的欄位
+                    if (data[i]["type"] == 'NUMBER') {
+                        //var test = parseInt(data[i]["limitlength"]);
+                        $("#" + data[i]["wdsid"] + i).textbox({
+                            //label: data[i]["name"] + ':',
+                            labelWidth: '200px',
+                            prompt: range,
+                            required: isrequire,
+                            onChange: function (e) {
+                                if ($(this).data('max') != "") {
+                                    
+                                }
+
+
+                            }
+
+                            //value:data[i]["defaultvalue"]
+                            //value: data[i]["value"]
+
+
+                        });
+                        $("#" + data[i]["wdsid"] + i).textbox('setValue', data[i]["defaultvalue"]);
+                    }
+                    else if (data[i]["type"] == 'STRING' || data[i]["type"] == 'BOOLEAN') {
+
+                        $("#" + data[i]["wdsid"] + i).textbox({
+                            //label: data[i]["name"] + ':',
+                            labelWidth: '200px',
+                            //prompt: range,
+                            required: isrequire,
+                            onChange: function (value) {
+                                
+
+                            }
+
+                        });
+                        $("#" + data[i]["wdsid"] + i).textbox('setValue', data[i]["defaultvalue"]);
+                    }
+                 
+
+                }
+            },
+            error: function (data) {
+                //200的响应也有可能被认定为error，responseText中没有Message部分
+                alert($.parseJSON(data.responseText).Message);
+            },
+            complete: function (data) {
+                ;//after success or error
+            }
+        });
+    }
+     //function readTag(){
+     //   try{
+     //       const ndef = new NDEFReader();
+
+     //   }
+     //   catch(error){
+     //   }
+    //}
+    function loadpage()
+    {
+      
+        var inputs = document.getElementById('wds').getElementsByTagName('input');
+        var data_par = "";
+        
+        //data_par = { "key": "", "value": "" };
+        //var count = 2;
+        data_par += "lot=" + $("#lot").val()+"&";
+        data_par += "wds=" + $("#wdsn").val() + "&";
+        data_par += "employee=" + $("#employee").val() + "&";
+        data_par += "lot_extra=" + $("#lot_extra").val() + "&";
+        data_par += "PN=" + $("#PN").val() + "&";
+        //data_par += "Recipe=" + $("#Recipe").val() + "&";
+        for (var i = 0; i < inputs.length; i = i + 3) {
+            data_par += inputs[i].id + "=" + inputs[i].value.replace('#','') + "&";
+        }
+
+        //Json to Parameter
+        var str = "";
+        str += '{"lot":"' + $("#lot").val() + '",';
+        str += '"wds":"' + $("#wdsn").val() + '",';
+        str += '"employee":"' + $("#employee").val() + '",';
+        str += '"lot_extra":"' + $("#lot_extra").val() + '",';
+        str += '"PN":"' + $("#PN").val() + '",';
+        //str += '"Recipe":"' + $("#Recipe").val() + '",';
+        str += '"DataPara":[';
+        for (var i = 0; i < inputs.length; i = i + 3) {
+            if (i != 0)
+                str += ",";
+            str += '{"Name":"' + inputs[i].id + '",';
+            str += '"Value":"' + inputs[i].value.replace('#', '') + '"}';
+        }
+        str += ']}';
+        var sJson = JSON.stringify(JSON.parse(str));
+        //
+
+        //CheckWipDataSetup
+        $.ajax({
+            url: '../ZZ_EquipmentCheckForm/GetGridData',
+            type: "POST",
+            contentType: "application/json;",
+            data: sJson,
+            success: function (data) {
+                if (JSON.parse(data).IsSuccess == true) {
+                    document.getElementById("Frm").reset();
+                    alert(JSON.parse(data).Message);
+                }
+                else {
+                    alert(JSON.parse(data).Message);
+                }
+            },
+            error: function (data) {
+                //200的响应也有可能被认定为error，responseText中没有Message部分
+                if (JSON.parse(data).IsSuccess == true) {
+                    alert(JSON.parse(data).Message);
+                }
+                else {
+                    alert(JSON.parse(data).Message);
+                }
+            },
+            complete: function (data) {
+                if (JSON.parse(data).IsSuccess == true) {
+                    alert(JSON.parse(data).Message);
+                }
+                else {
+                    alert(JSON.parse(data).Message);
+                }
+            }
+        });
+
+
+
+        
+
+        //var Option = API('../ZZ_LotWipDataForm/GetGridData', data_par);
+        //if (Option.Msg) {
+        //    $.messager.alert('Error', Option.Msg);
+        //}
+        ////加載DataGrid
+        //$('#dg').datagrid(Option.DataGrid);
+    }
+    function p(s) {
+        return s < 10 ? '0' + s : s;
+    }
+    function myformatter(date) {
+        var y = date.getFullYear();
+        var m = date.getMonth() + 1;
+        var d = date.getDate();
+        return y + '-' + (m < 10 ? ('0' + m) : m) + '-' + (d < 10 ? ('0' + d) : d);
+    }
+    function myparser(s) {
+        if (!s) return new Date();
+        var ss = (s.split('-'));
+        var y = parseInt(ss[0], 10);
+        var m = parseInt(ss[1], 10);
+        var d = parseInt(ss[2], 10);
+        if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+            return new Date(y, m - 1, d);
+        } else {
+            return new Date();
+        }
+    }
+    function getQueryString(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null) return decodeURI(r[2]); return null;
+    }
+    function stringToHex(str) {
+        var val = "";
+        for (var i = 0; i < str.length; i++) {
+
+            if (val == "")
+                val = str.charCodeAt(i).toString(16);
+            else
+                val += "," + str.charCodeAt(i).toString(16);
+        }
+        return val;
+    }
+</script>

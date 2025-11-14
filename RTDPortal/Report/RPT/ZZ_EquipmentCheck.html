@@ -1,0 +1,236 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>设备点检</title>
+    <!--<link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/bootstrap/easyui.css" />-->
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/metro/easyui.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/icon.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/EasyUI/themes/mobile.css" />
+    <link rel="stylesheet" type="text/css" href="../Scripts/bootstrap-4.5.3-dist/css/bootstrap.min.css" />
+    <!--<link href="../Scripts/Easyui/themes/color.css" rel="stylesheet" />-->
+    <script src="../Scripts/Easyui-1.7/jquery.min.js" type="text/javascript"></script>
+    <script src="../Scripts/Easyui-1.7/jquery.easyui.min.js" type="text/javascript"></script>
+    <!--<script src="../Scripts/Easyui-1.7/jquery.edatagrid.js"></script>
+    <script src="../Scripts/EasyUI/locale/easyui-lang-zh_TW.js" type="text/javascript"></script>-->
+    <script src="../Scripts/Easyui/jquery.easyui.mobile.js"></script>
+    <script src="../Scripts/echaets5.0.0/echarts.js"></script>
+    <script src="../Scripts/bootstrap-4.5.3-dist/js/bootstrap.min.js"></script>
+    <style>
+       .m-list{
+            font-size: 16px;
+            font-weight: bold;
+        }
+        input.menubutton{
+          border: 2px cadetblue solid;
+          color: cadetblue;
+          background:white;
+          background-repeat: repeat-x;
+          background-repeat: repeat-x;
+          -moz-border-radius: 5px 5px 5px 5px;
+          -webkit-border-radius: 5px 5px 5px 5px;
+          border-radius: 5px 5px 5px 5px;
+          font-family:'Microsoft JhengHei';
+          cursor:pointer;
+          font-size:20px;
+        }
+        input.menubutton:hover{
+          background: #e6e6e6;
+          
+          border: 2px solid;
+          filter: none;
+          border-color:white;
+          background-color:cadetblue;
+          font-size:20px;
+          color:white;
+        }
+    </style>
+</head>
+<body>
+        <div class="easyui-navpanel" style="position:relative;padding:50px;">
+            <header>
+                <div class="m-toolbar">
+                    <div region="left" style="position:relative;width:100%;height:250px;border:2px cadetblue dashed;border-radius:3px;">
+                        <marquee id="hintbar" style="color:crimson;font-family:'Microsoft JhengHei'">设备点检表錄入</marquee>
+                        <br />
+                        <a href="../RPT/ZZ_LotWipData.html" class="easyui-linkbutton" style="width:50px;height:50px;">返回首頁</a>
+
+                        <a href="javascript:void(0)" class="easyui-linkbutton" plain="true" outline="true" onclick="$('#ff').form('reset')" style="width:50px;height:50px;">Reset</a>
+                        <br /><br />
+                        <span style="color:darkblue;font-size:20px;border:double;">设备点检表錄入</span>
+                        <br /><br />
+                        <input id="lot" name="lot" class="easyui-textbox" style="width:50%;height:50px" data-options="label:'设备:',prompt:'請點「啟用NFC掃描」並將標籤靠近裝置'" />
+                        &nbsp;
+                        <a id="btnNFC" class="easyui-linkbutton" style="height:50px;">啟用NFC掃描</a>
+                        <span id="nfcStatus" style="margin-left:8px;color:#00897b;"></span>
+
+                        <!--<input id="recipe" name="recipe" style="width:50%;height:50px" data-options="label: '配方:'" />-->
+                        <a id="btnSearch" class="easyui-linkbutton" style="width:50px;height:50px;">提交</a>
+                        <!--</div>-->
+                    </div>
+                </div>
+            </header>
+            <table id="wds" data-options="header:'#hh',singleSelect:true,border:true,fit:true,fitColumns:true,scrollbarSize:0">
+               
+            </table>
+            
+        </div>
+    </body>    
+</html>
+<script type="text/javascript">
+    $(function () {
+        //$('#lot').combobox({
+        //    url: '../ZZ_EquipmentCheck/GetData_EQP',
+        //    valueField: 'id',
+        //    textField: 'text',
+        //    onLoadSuccess: function (data3) {
+        //        $('#lot').combobox('setValue', data3[0].id);
+        //    }
+        //});
+
+        $('#lot').textbox();
+        var $lot = $('#lot');
+       
+        $('#btnSearch').bind('click', function () {
+            var lotVal = $lot.textbox('getText');
+            $.ajax({
+                url: '../ZZ_EquipmentCheck/GetData_wds?lot=' + encodeURIComponent(lotVal),
+                type: "Post",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "",
+                success: function (data) {
+                    var str = '<span style="color:darkslateblue;font-size:20px;color:;font-family:' + "'Microsoft JhengHei'" + '">设备点检表可点检表单';
+                    str += data.length - 1;
+                    str+='张</span><br/><br/>';
+                    for(i=1;i<data.length;i++)
+                    {
+                        
+                        str += '<input type="button" id="btn' + i + '" class="menubutton" onclick="location.href=' + "'" + '../RPT/ZZ_EquipmentCheckForm.html?lot=' + $('#lot').textbox('getText') + '&wds=' + data[i].text + "'" + '" class="button-menu" ' + 'value="' + data[i].text + '"></a><p>  </p>';
+                    }
+                    $("#wds").html(str);
+                    for (i = 1; i < data.length; i++)
+                    {
+                        $("#btn" + i).linkbutton({
+                            width: '500px',
+                            height: '100px',
+                        });
+                    }
+                },
+                error: function (data) {
+                    //200的响应也有可能被认定为error，responseText中没有Message部分
+                    alert(JSON.parse(data).Message);
+                },
+                complete: function (data) {
+                    ;//after success or error
+                }
+            });
+        });
+        // ===== Web NFC 僅此路徑 =====
+        var nfcReader = null;
+
+        function decodeTextRecord(record) {
+            try {
+                // Chrome 新實作可能直接提供字串
+                if (typeof record.data === 'string') return record.data;
+
+                // 取出 bytes
+                var bytes = record.data?.buffer ? new Uint8Array(record.data.buffer) : new Uint8Array(record.data);
+                if (!bytes || bytes.length === 0) return '';
+
+                // TextRecord: 狀態位 + 語系 + 內容
+                var langLen = bytes[0] & 0x3f;
+                var encoding = (bytes[0] & 0x80) ? 'utf-16' : 'utf-8';
+                return new TextDecoder(encoding).decode(bytes.slice(1 + langLen));
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function extractNfcValue(evt) {
+            if (!evt || !evt.message || !evt.message.records || evt.message.records.length === 0) return '';
+            var rec = evt.message.records[0];
+
+            if (rec.recordType === 'text') {
+                var text = decodeTextRecord(rec);
+                if (text) return text;
+            }
+            if (rec.recordType === 'url' || rec.recordType === 'mime') {
+                try { return new TextDecoder().decode(rec.data); } catch (_) { }
+            }
+            // 回退：輸出十六進位
+            try {
+                var bytes = rec.data?.buffer ? new Uint8Array(rec.data.buffer) : new Uint8Array(rec.data);
+                return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch (_) { return ''; }
+        }
+
+        async function startNFC() {
+            var $status = $('#nfcStatus');
+            if (!('NDEFReader' in window)) {
+                $status.text('此裝置/瀏覽器不支援 Web NFC（需 Android Chrome 且 HTTPS）');
+                $.messager.alert('提示', '此裝置/瀏覽器不支援 Web NFC，請改用支援的 Android 裝置與 Chrome，且以 HTTPS 存取。');
+                return;
+            }
+            try {
+                if (!nfcReader) nfcReader = new NDEFReader();
+                await nfcReader.scan(); // 需要使用者手勢
+                $status.text('NFC 掃描中，請將標籤靠近裝置…');
+
+                nfcReader.onreadingerror = function () {
+                    $status.text('NFC 讀取失敗，請重試或重新貼卡');
+                };
+                nfcReader.onreading = function (event) {
+                    var value = extractNfcValue(event);
+                    var serial = event.serialNumber || '';
+                    if (!value) {
+                        $status.text('未取得標籤內容');
+                        return;
+                    }
+
+                    // 直接帶入設備欄位並查詢
+                    $lot.textbox('setValue', value);
+                    $('#btnSearch').click();
+                    $status.text('NFC 成功：' + value + (serial ? (' (SN:' + serial + ')') : ''));
+
+                    // 若需要後端記錄/驗證，取消註解以下程式碼：
+                    /*
+                    $.post('../RFIDReader/ReceiveNFC', { rfid: value, sn: serial })
+                      .done(function(resp){
+                          try{
+                              var obj = (typeof resp === 'string') ? JSON.parse(resp) : resp;
+                              if (typeof obj === 'string') obj = JSON.parse(obj);
+                              if (!obj.Success) $status.text('後端驗證失敗：' + (obj.Message || ''));
+                          }catch(e){ $status.text('後端回傳解析失敗：' + e.message); }
+                      })
+                      .fail(function(xhr){ $status.text('後端請求失敗：' + (xhr.responseText || xhr.statusText)); });
+                    */
+                };
+            } catch (err) {
+                $('#nfcStatus').text('無法啟用 NFC：' + (err.message || err));
+            }
+        }
+
+        $('#btnNFC').on('click', startNFC);
+    });
+    function p(s) {
+        return s < 10 ? '0' + s : s;
+    }
+    function myformatter(date) {
+        var y = date.getFullYear();
+        var m = date.getMonth() + 1;
+        var d = date.getDate();
+        return y + '-' + (m < 10 ? ('0' + m) : m) + '-' + (d < 10 ? ('0' + d) : d);
+    }
+    function myparser(s) {
+        if (!s) return new Date();
+        var ss = (s.split('-'));
+        var y = parseInt(ss[0], 10);
+        var m = parseInt(ss[1], 10);
+        var d = parseInt(ss[2], 10);
+        if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+            return new Date(y, m - 1, d);
+        } else {
+            return new Date();
+        }
+    }
+</script>

@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8" />
+    <title>RFID Reader</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 依專案現有資源相對路徑載入 jQuery -->
+    <script type="text/javascript" src="../../Scripts/EasyUI/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .title {
+            color: #005757;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .desc {
+            color: #009393;
+            margin-bottom: 16px;
+        }
+
+        #rfidInput {
+            width: 100%;
+            font-size: 22px;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        #result {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 4px;
+            min-height: 48px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">RFID 讀取</div>
+        <div class="desc">請將游標置於文本框，掃描 RFID（多數掃描槍會自動送出 Enter）。</div>
+
+        <input id="rfidInput"
+               type="text"
+               placeholder="請掃描或輸入 RFID 後按 Enter"
+               autofocus=autofocus
+               autocomplete="off"
+               autocapitalize="off"
+               spellcheck="false"
+               inputmode="none" />
+
+        <div class="hint">提示：按 ESC 可清空文本框。</div>
+
+        <div id="result">等待掃描...</div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var $input = $('#rfidInput');
+            var $result = $('#result');
+
+            function submitRFID(code) {
+                if (!code || !code.trim()) {
+                    $result.text('RFID 不可為空，請重新掃描。');
+                    return;
+                }
+
+                // 依專案風格：後端回傳被序列化的 JSON 字串，因此先 dataType: 'json'，再 JSON.parse
+                $.ajax({
+                    url: '../../RFIDReader/ReceiveRFID',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: { rfid: code.trim() },
+                    success: function (data) {
+                        try {
+                            var obj = (typeof data === 'string') ? JSON.parse(data) : data;
+                            // 若後端是字串化的物件，data 會是字串；若 IIS/框架處理為物件，則直接是物件
+                            if (typeof obj === 'string') obj = JSON.parse(obj);
+
+                            if (obj.Success) {
+                                $result.html(
+                                    'RFID：<b>' + escapeHtml(obj.Rfid) + '</b><br/>' +
+                                    '時間：' + escapeHtml(obj.Timestamp) + '<br/>' +
+                                    '訊息：' + escapeHtml(obj.Message)
+                                );
+                            } else {
+                                $result.text('失敗：' + (obj.Message || '未知錯誤'));
+                            }
+                        } catch (e) {
+                            $result.text('回傳解析失敗：' + e.message);
+                        } finally {
+                            // 清空讓下一筆可直接掃描
+                            $input.val('').focus();
+                        }
+                    },
+                    error: function (xhr) {
+                        $result.text('請求失敗：' + (xhr.responseText || xhr.statusText || '未知錯誤'));
+                        $input.focus();
+                    }
+                });
+            }
+
+            // Enter 送出、Esc 清空
+            $input.on('keydown', function (e) {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    e.preventDefault();
+                    submitRFID($input.val());
+                } else if (e.key === 'Escape' || e.keyCode === 27) {
+                    $input.val('');
+                }
+            });
+
+            // 避免 IME 影響掃描輸入
+            try { $input.attr('ime-mode', 'disabled'); } catch (_) { }
+
+            function escapeHtml(str) {
+                return (str || '').replace(/[&<>"']/g, function (m) {
+                    return ({
+                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                    })[m];
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

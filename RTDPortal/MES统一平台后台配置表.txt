@@ -1,0 +1,28 @@
+﻿MES統一報表平臺 SFCWEB/SFCWEB@MESDB01
+加報表
+表：sys_menuinfo   sys_groupmenu
+
+MESDB01 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.89.164.57)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SERVICE_NAME = mesdb01)
+    )
+  )
+
+
+權限
+ssa/ssaha@HAAPSDB1 
+表：usergroups
+
+HAAPSDB1=
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = zbdb02.eavarytech.com)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SERVICE_NAME = HAAPSDB1)
+    )
+  )
